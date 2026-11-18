@@ -1,12 +1,12 @@
-apiVersion: apps/v1
+apiVersion: {.Values.order.apiVersion}
 kind: Deployment
 metadata:
-  name: order-service
-  namespace: dev
+  name: {.Values.order.name}
+  namespace: {.Values.order.namespace}
   labels:
     app: order-app
 spec:
-  replicas: 1
+  replicas: {.Values.order.replicas}
   selector:
     matchLabels:
       app: order-app
@@ -16,17 +16,17 @@ spec:
         app: order-app
     spec:
       containers:
-      - name: order-service
-        image:  order-service:v1  #this also testing purpose, in production we can delete this line and use the latest image from the registry
-        imagePullPolicy: IfNotPresent #this for testing purpose, in production we can delete this line and use the latest image from the registry
+      - name: {.Values.order.name}
+        image:  "{.Values.order.image}:{.Values.order.tag}"  #this also testing purpose, in production we can delete this line and use the latest image from the registry
+        imagePullPolicy: {.Values.order.imagePullPolicy} #this for testing purpose, in production we can delete this line and use the latest image from the registry
         ports:
-        - containerPort: 3005
+        - containerPort: {.Values.order.containerPort}
         env:
         - name: APP_ENV
 
           value: "development"
         - name:  PORT
-          value: "3005"
+          value: "{.Values.order.containerPort}"
 
         - name: DB_NAME
           value: "orders_db"

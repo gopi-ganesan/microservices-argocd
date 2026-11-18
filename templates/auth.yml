@@ -1,61 +1,61 @@
 
-apiVersion: apps/v1
+apiVersion: {.Values.auth.apiVersion}
 kind: Deployment
 metadata:
-  name: order-sv-service
-  namespace: dev
+  name: {.Values.auth.name}
+  namespace: {.Values.auth.namespace}
   labels:
-    app: order-sv-app
+    app: auth-app
 spec:
-  replicas: 1
+  replicas: {.Values.auth.replicas}
   selector:
     matchLabels:
-      app: order-sv-app
+      app: auth-app
   template:
     metadata:
       labels:
-        app: order-sv-app
+        app: auth-app
     spec:
       containers:
-        - name: order-sv-service
-          # Local Kind testing image
-          image: order-service:v1
-          imagePullPolicy: IfNotPresent
+        - name: {.Values.auth.name}
+          # Local Kind testing
+          image: {.Values.auth.image}
+          imagePullPolicy: {.Values.auth.imagePullPolicy}
           ports:
-            - containerPort: 3004
+            - containerPort: {.Values.auth.containerPort}
           env:
             - name: APP_ENV
               value: "development"
             - name: PORT
-              value: "3004"
-
-            - name: AUTH_URL
-              value: "http://auth-service:3002"
-            - name: PRODUCTS_URL
-              value: "http://product-service:3003"
-
+              value: "3002"
+            - name: DB_NAME
+              value: "auth_db"
             - name: DB_HOST
+
               valueFrom:
                 configMapKeyRef:
                   name: env-config
                   key: DB_HOST
             - name: DB_PORT
+
               valueFrom:
                 configMapKeyRef:
                   name: env-config
                   key: DB_PORT
             - name: DB_SSLMODE
+
               valueFrom:
                 configMapKeyRef:
                   name: env-config
                   key: DB_SSLMODE
-
             - name: DB_USERNAME
+
               valueFrom:
                 secretKeyRef:
                   name: rds-secret
                   key: DB_USERNAME
             - name: DB_PASSWORD
+            
               valueFrom:
                 secretKeyRef:
                   name: rds-secret
@@ -66,15 +66,16 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: user-service
+  name: auth-service
   namespace: dev
   labels:
-    app: user-app
+    app: auth-app
 spec:
   type: ClusterIP
   selector:
-    app: user-app
+    app: auth-app
   ports:
     - protocol: TCP
-      port: 3006
-      targetPort: 3006
+      port: 3002
+      targetPort: 3002
+  

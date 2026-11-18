@@ -1,10 +1,10 @@
-apiVersion: apps/v1
+apiVersion: {.Values.frontend.apiVersion}
 kind: Deployment
 metadata:
-  name: frontend
-  namespace: dev
+  name: {.Values.frontend.name}
+  namespace: {.Values.frontend.namespace}
 spec:
-  replicas: 1
+  replicas: {.Values.frontend.replicas}
   selector:
     matchLabels:
       app: frontend
@@ -14,10 +14,10 @@ spec:
         app: frontend
     spec:
       containers:
-        - name: frontend
-          image: 
+        - name: {.Values.frontend.name}
+          image: "{.Values.frontend.image}:{.Values.frontend.tag}"
           ports:
-            - containerPort: 3000
+            - containerPort: {.Values.frontend.containerPort}
           env:
             - name: REACT_APP_API_URL
               value: "http://gateway:3001/api"

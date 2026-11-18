@@ -1,13 +1,13 @@
 
-apiVersion: apps/v1
+apiVersion: {.Values.gateway.apiVersion}
 kind: Deployment
 metadata:
-  name: gateway-service
-  namespace: dev
+  name: {.Values.gateway.name}
+  namespace: {.Values.gateway.namespace}
   labels:
     app: gateway-app
 spec:
-  replicas: 1
+  replicas: {.Values.gateway.replicas}
   selector:
     matchLabels:
       app: gateway-app
@@ -17,16 +17,16 @@ spec:
         app: gateway-app
     spec:
       containers:
-        - name: gateway-service
-          image: gateway:v1
-          imagePullPolicy: IfNotPresent
+        - name: {.Values.gateway.name}
+          image: "{.Values.gateway.image}:{.Values.gateway.tag}"
+          imagePullPolicy: {.Values.gateway.imagePullPolicy}
           ports:
-            - containerPort: 3001
+            - containerPort: {.Values.gateway.containerPort}
           env:
             - name: APP_ENV
               value: "development"
             - name: PORT
-              value: "3001"
+              value: "{.Values.gateway.containerPort}"
             - name: AUTH_URL
               value: "http://auth-service:3002"
             - name: ORDER_SERVICE_URL

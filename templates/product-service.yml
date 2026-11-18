@@ -1,41 +1,35 @@
-apiVersion: apps/v1
+apiVersion: {.Values.product-service.apiVersion}
 kind: Deployment
 metadata:
-  name: order-sv-service
+  name: {.Values.product.name}
   namespace: dev
   labels:
-    app: order-sv-app
+    app: product-app
 spec:
-  replicas: 1
+  replicas: {.Values.product.replicas}
   selector:
     matchLabels:
-      app: order-sv-app
+      app: product-app
   template:
     metadata:
       labels:
-        app: order-sv-app
+        app: product-app
     spec:
       containers:
-      - name: order-sv-service
-        image:  order-service:v1 #this also testing purpose, in production we can delete this line and use the latest image from the registry
-        imagePullPolicy: IfNotPresent #this for testing purpose, in production we can delete this line and use the latest image from the registry
+      - name: {.Values.product.name}
+        image:  "{.Values.product.image}:{.Values.product.tag}"   #this also testing purpose, in production we can delete this line and use the latest image from the registry
+        imagePullPolicy: {.Values.product.imagePullPolicy} #this for testing purpose, in production we can delete this line and use the latest image from the registry
         ports:
-        - containerPort: 3004
+        - containerPort: {.Values.product.containerPort}
         env:
         - name: APP_ENV
           value: "development"
-
         - name:  PORT
-          value: "3004"
-        - name: AUTH_URL
-          value: "http://auth-service:3002"
-        - name:  PRODUCTS_url
-          value: "http://product-service:3004"
-        - name: DB_HOST
-        
+          value: "{.Values.product.containerPort}"
         - name: DB_NAME
-          value: "orders_db"
+          value: "products_db"
 
+        - name: DB_HOST
           valueFrom:
             configMapKeyRef:
               name: env-config
@@ -58,27 +52,26 @@ spec:
             secretKeyRef:
               name: rds-secret
               key: DB_USERNAME
-              
+
         - name: DB_PASSWORD
           valueFrom:
             secretKeyRef:
               name: rds-secret
               key: DB_PASSWORD
-
 ---
+
 apiVersion: v1
 kind: Service
 metadata:
-  name: order-sv-service
+  name: product-service
   namespace: dev
   labels:
-    app: order-sv-app
+    app: product-app
 spec:
   type: ClusterIP
   selector:
-    app: order-sv-app
+    app: product-app
   ports:
     - protocol: TCP
-      port: 3004
-      targetPort: 3004
-  
+      port: 3003
+      targetPort: 3003
