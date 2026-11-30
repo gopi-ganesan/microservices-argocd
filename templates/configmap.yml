@@ -1,10 +1,10 @@
 
-apiVersion: {.Values.configmap.apiVersion}
+apiVersion: {{ .Values.configmap.apiVersion }}
 kind: ConfigMap
 metadata:
   name: env-config
   namespace: dev
 data:
-  DB_HOST: {.Values.db.host}
-  DB_PORT: {.Values.db.port}
-  DB_SSLMODE: {.Values.db.sslmode}
+  DB_HOST: {{ .Values.db.host }}
+  DB_PORT: {{ .Values.db.port }}
+  DB_SSLMODE: {{ .Values.db.sslmode }}

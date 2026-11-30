@@ -1,12 +1,12 @@
-apiVersion: {.Values.product-service.apiVersion}
+apiVersion: {{ .Values.product-service.apiVersion }}
 kind: Deployment
 metadata:
-  name: {.Values.product.name}
+  name: {{ .Values.product.name }}
   namespace: dev
   labels:
     app: product-app
 spec:
-  replicas: {.Values.product.replicas}
+  replicas: {{ .Values.product.replicas }}
   selector:
     matchLabels:
       app: product-app
@@ -16,16 +16,16 @@ spec:
         app: product-app
     spec:
       containers:
-      - name: {.Values.product.name}
-        image:  "{.Values.product.image}:{.Values.product.tag}"   #this also testing purpose, in production we can delete this line and use the latest image from the registry
-        imagePullPolicy: {.Values.product.imagePullPolicy} #this for testing purpose, in production we can delete this line and use the latest image from the registry
+      - name: {{ .Values.product.name }}
+        image:  "{{ .Values.product.image }}:{{ .Values.product.tag }}"   #this also testing purpose, in production we can delete this line and use the latest image from the registry
+        imagePullPolicy: {{ .Values.product.imagePullPolicy }} #this for testing purpose, in production we can delete this line and use the latest image from the registry
         ports:
-        - containerPort: {.Values.product.containerPort}
+        - containerPort: {{ .Values.product.containerPort }}
         env:
         - name: APP_ENV
           value: "development"
         - name:  PORT
-          value: "{.Values.product.containerPort}"
+          value: "{{ .Values.product.containerPort }}"
         - name: DB_NAME
           value: "products_db"
 

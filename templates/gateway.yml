@@ -1,13 +1,13 @@
 
-apiVersion: {.Values.gateway.apiVersion}
+apiVersion: {{ .Values.gateway.apiVersion }}
 kind: Deployment
 metadata:
-  name: {.Values.gateway.name}
-  namespace: {.Values.gateway.namespace}
+  name: {{ .Values.gateway.name }}
+  namespace: {{ .Values.gateway.namespace }}
   labels:
     app: gateway-app
 spec:
-  replicas: {.Values.gateway.replicas}
+  replicas: {{ .Values.gateway.replicas }}
   selector:
     matchLabels:
       app: gateway-app
@@ -17,16 +17,16 @@ spec:
         app: gateway-app
     spec:
       containers:
-        - name: {.Values.gateway.name}
-          image: "{.Values.gateway.image}:{.Values.gateway.tag}"
-          imagePullPolicy: {.Values.gateway.imagePullPolicy}
+        - name: {{ .Values.gateway.name }}
+          image: "{{ .Values.gateway.image }}:{{ .Values.gateway.tag }}"
+          imagePullPolicy: {{ .Values.gateway.imagePullPolicy }}
           ports:
-            - containerPort: {.Values.gateway.containerPort}
+            - containerPort: {{ .Values.gateway.containerPort }}
           env:
             - name: APP_ENV
               value: "development"
             - name: PORT
-              value: "{.Values.gateway.containerPort}"
+              value: "{{ .Values.gateway.containerPort }}"
             - name: AUTH_URL
               value: "http://auth-service:3002"
             - name: ORDER_SERVICE_URL

@@ -1,13 +1,13 @@
 
-apiVersion: {.Values.user-service.apiVersion}
+apiVersion: {{ .Values.user-service.apiVersion }}
 kind: Deployment
 metadata:
-  name: {.Values.user-service.name}
-  namespace: {.Values.user-service.namespace}
+  name: {{ .Values.user-service.name }}
+  namespace: {{ .Values.user-service.namespace }}
   labels:
     app: user-app
 spec:
-  replicas: {.Values.user-service.replicas}
+  replicas: {{ .Values.user-service.replicas }}
   selector:
     matchLabels:
       app: user-app
@@ -17,17 +17,17 @@ spec:
         app: user-app
     spec:
       containers:
-        - name: {.Values.user-service.name}
+        - name: {{ .Values.user-service.name }}
           # Local Kind testing image
-          image: "{.Values.user-service.image}:{.Values.user-service.tag}"  #this also testing purpose, in production we can delete this line and use the latest image from the registry
-          imagePullPolicy: {.Values.user-service.imagePullPolicy} #this for testing purpose,
+          image: "{{ .Values.user-service.image }}:{{ .Values.user-service.tag }}"  #this also testing purpose, in production we can delete this line and use the latest image from the registry
+          imagePullPolicy: {{ .Values.user-service.imagePullPolicy }} #this for testing purpose,
           ports:
-            - containerPort: {.Values.user-service.containerPort}
+            - containerPort: {{ .Values.user-service.containerPort }}
           env:
             - name: APP_ENV
               value: "development"
             - name: PORT
-              value: "{.Values.user-service.containerPort}"
+              value: "{{ .Values.user-service.containerPort }}"
 
             - name: AUTH_URL
               value: "http://auth-service:3002"

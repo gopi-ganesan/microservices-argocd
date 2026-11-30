@@ -1,13 +1,13 @@
 
-apiVersion: {.Values.auth.apiVersion}
+apiVersion: {{ .Values.auth.apiVersion }}
 kind: Deployment
 metadata:
-  name: {.Values.auth.name}
-  namespace: {.Values.auth.namespace}
+  name: {{ .Values.auth.name }}
+  namespace: {{ .Values.auth.namespace }}
   labels:
     app: auth-app
 spec:
-  replicas: {.Values.auth.replicas}
+  replicas: {{ .Values.auth.replicas }}
   selector:
     matchLabels:
       app: auth-app
@@ -17,12 +17,12 @@ spec:
         app: auth-app
     spec:
       containers:
-        - name: {.Values.auth.name}
+        - name: {{ .Values.auth.name }}
           # Local Kind testing
-          image: {.Values.auth.image}
-          imagePullPolicy: {.Values.auth.imagePullPolicy}
+          image: {{ .Values.auth.image }}
+          imagePullPolicy: {{ .Values.auth.imagePullPolicy }}
           ports:
-            - containerPort: {.Values.auth.containerPort}
+            - containerPort: {{ .Values.auth.containerPort }}
           env:
             - name: APP_ENV
               value: "development"

@@ -1,12 +1,12 @@
-apiVersion: {.Values.order-service.apiVersion}
+apiVersion: {{ .Values.order-service.apiVersion }}
 kind: Deployment
 metadata:
-  name: {.Values.order-service.name}
+  name: {{ .Values.order-service.name }}
   namespace: dev
   labels:
     app: order-sv-app
 spec:
-  replicas: {.Values.order-service.replicas}
+  replicas: {{ .Values.order-service.replicas }}
   selector:
     matchLabels:
       app: order-sv-app
@@ -16,17 +16,17 @@ spec:
         app: order-sv-app
     spec:
       containers:
-      - name: {.Values.order-service.name}
-        image:  "{.Values.order-service.image}:{.Values.order-service.tag}"  #this also testing purpose, in production we can delete this line and use the latest image from the registry
-        imagePullPolicy: {.Values.order-service.imagePullPolicy} #this for testing purpose, in production we can delete this line and use the latest image from the registry
+      - name: {{ .Values.order-service.name }}
+        image:  "{{ .Values.order-service.image }}:{{ .Values.order-service.tag }}"  #this also testing purpose, in production we can delete this line and use the latest image from the registry
+        imagePullPolicy: {{ .Values.order-service.imagePullPolicy }} #this for testing purpose, in production we can delete this line and use the latest image from the registry
         ports:
-        - containerPort: {.Values.order-service.containerPort}
+        - containerPort: {{ .Values.order-service.containerPort }}
         env:
         - name: APP_ENV
           value: "development"
 
         - name:  PORT
-          value: "{.Values.order-service.containerPort}"
+          value: "{{ .Values.order-service.containerPort }}"
         - name: AUTH_URL
           value: "http://auth-service:3002"
         - name:  PRODUCTS_url
