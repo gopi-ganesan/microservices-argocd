@@ -1,6 +1,7 @@
-apiVersion: v1
+
+apiVersion: v2
 name: microservices-argocd
+description: Helm chart for microservices application
 version: 0.1.0
-appVersion: 0.1.0
-icon: https://helm.sh/img/helm.svg
+appVersion: "0.1.0"
 type: application

@@ -1,68 +1,77 @@
-auth :
+
+
+
+auth:
+  apiVersion: apps/v1
   name: auth-service
   namespace: dev
   image: auth
-  tag : v1
+  tag: v1
   containerPort: 3002
-  imagePullPolicy: Always
+  imagePullPolicy: IfNotPresent
   replicas: 1
 
 gateway:
+  apiVersion: apps/v1
   name: gateway-service
   namespace: dev
   image: gateway
   tag: v1
   containerPort: 3001
-  imagePullPolicy: Always
+  imagePullPolicy: IfNotPresent
   replicas: 1
 
 order:
+  apiVersion: apps/v1
   name: order-service
   namespace: dev
   image: order-service
   tag: v1
   containerPort: 3005
-  imagePullPolicy: Always
+  imagePullPolicy: IfNotPresent
   replicas: 1
 
 order-service:
+  apiVersion: apps/v1
   name: order-sv-service
   namespace: dev
   image: order-service
   tag: v1
   containerPort: 3004
-  imagePullPolicy: Always
+  imagePullPolicy: IfNotPresent
   replicas: 1
 
 product:
+  apiVersion: apps/v1
   name: product-service
   namespace: dev
   image: product-service
   tag: v1
   containerPort: 3003
-  imagePullPolicy: Always
+  imagePullPolicy: IfNotPresent
   replicas: 1
 
 user-service:
+  apiVersion: apps/v1
   name: user-sv-service
   namespace: dev
   image: user-service
   tag: v1
   containerPort: 3004
-  imagePullPolicy: Always
+  imagePullPolicy: IfNotPresent
   replicas: 1
 
 frontend:
+  apiVersion: apps/v1
   name: frontend-service
   namespace: dev
   image: frontend
   tag: v1
   containerPort: 3000
-  imagePullPolicy: Always
+  imagePullPolicy: IfNotPresent
   replicas: 1
 
 env-config:
   DB_HOST: "your-rds-instance.xxxxxxxxxxxx.us-east-1.rds.amazonaws.com"
   DB_PORT: "5432"
   DB_SSLMODE: "require"
-
