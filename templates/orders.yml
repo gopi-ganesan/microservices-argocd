@@ -1,4 +1,5 @@
-apiVersion: {{ .Values.order.apiVersion }}
+
+apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: {{ .Values.order.name }}
@@ -16,66 +17,54 @@ spec:
         app: order-app
     spec:
       containers:
-      - name: {{ .Values.order.name }}
-        image:  "{{ .Values.order.image }}:{{ .Values.order.tag }}"  #this also testing purpose, in production we can delete this line and use the latest image from the registry
-        imagePullPolicy: {{ .Values.order.imagePullPolicy }} #this for testing purpose, in production we can delete this line and use the latest image from the registry
-        ports:
-        - containerPort: {{ .Values.order.containerPort }}
-        env:
-        - name: APP_ENV
-
-          value: "development"
-        - name:  PORT
-          value: "{{ .Values.order.containerPort }}"
-
-        - name: DB_NAME
-          value: "orders_db"
-          
-        - name: DATABASE_URL
-
-        - name: AUTH_URL
-          value: "http://auth-service:3002"
-
-        - name:  PRODUCTS_url
-          value: "http://product-service:3004"
-
-        - name: DB_HOST
-          valueFrom:
-            configMapKeyRef:
-              name: env-config
-              key: DB_HOST
-
-        - name: DB_PORT
-          valueFrom:
-            configMapKeyRef:
-              name: env-config
-              key: DB_PORT
-
-        - name: DB_SSLMODE
-          valueFrom:
-            configMapKeyRef:
-              name: env-config
-              key: DB_SSLMODE
-
-        - name: DB_USERNAME
-          valueFrom:
-            secretKeyRef:
-              name: rds-secret
-              key: DB_USERNAME
-              
-        - name: DB_PASSWORD
-          valueFrom:
-            secretKeyRef:
-              name: rds-secret
-              key: DB_PASSWORD
+        - name: {{ .Values.order.name }}
+          image: "{{ .Values.order.image }}:{{ .Values.order.tag }}"
+          imagePullPolicy: {{ .Values.order.imagePullPolicy }}
+          ports:
+            - containerPort: {{ .Values.order.containerPort }}
+          env:
+            - name: APP_ENV
+              value: "development"
+            - name: PORT
+              value: {{ .Values.order.containerPort | quote }}
+            - name: DB_NAME
+              value: "orders_db"
+            - name: AUTH_URL
+              value: "http://auth-service:3002"
+            - name: PRODUCTS_URL
+              value: "http://product-service:3003"
+            - name: DB_HOST
+              valueFrom:
+                configMapKeyRef:
+                  name: env-config
+                  key: DB_HOST
+            - name: DB_PORT
+              valueFrom:
+                configMapKeyRef:
+                  name: env-config
+                  key: DB_PORT
+            - name: DB_SSLMODE
+              valueFrom:
+                configMapKeyRef:
+                  name: env-config
+                  key: DB_SSLMODE
+            - name: DB_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: rds-secret
+                  key: DB_USERNAME
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: rds-secret
+                  key: DB_PASSWORD
 
 ---
-
 apiVersion: v1
 kind: Service
 metadata:
-  name: order-sv-service
-  namespace: dev
+  name: {{ .Values.order.name }}
+  namespace: {{ .Values.order.namespace }}
   labels:
     app: order-app
 spec:
@@ -84,5 +73,5 @@ spec:
     app: order-app
   ports:
     - protocol: TCP
-      port: 3005
-      targetPort: 3005
+      port: {{ .Values.order.containerPort }}
+      targetPort: {{ .Values.order.containerPort }}

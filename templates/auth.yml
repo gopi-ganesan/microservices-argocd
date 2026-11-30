@@ -1,5 +1,5 @@
 
-apiVersion: {{ .Values.auth.apiVersion }}
+apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: {{ .Values.auth.name }}
@@ -18,8 +18,7 @@ spec:
     spec:
       containers:
         - name: {{ .Values.auth.name }}
-          # Local Kind testing
-          image: {{ .Values.auth.image }}
+          image: "{{ .Values.auth.image }}:{{ .Values.auth.tag }}"
           imagePullPolicy: {{ .Values.auth.imagePullPolicy }}
           ports:
             - containerPort: {{ .Values.auth.containerPort }}
@@ -27,47 +26,41 @@ spec:
             - name: APP_ENV
               value: "development"
             - name: PORT
-              value: "3002"
+              value: {{ .Values.auth.containerPort | quote }}
             - name: DB_NAME
               value: "auth_db"
             - name: DB_HOST
-
               valueFrom:
                 configMapKeyRef:
                   name: env-config
                   key: DB_HOST
             - name: DB_PORT
-
               valueFrom:
                 configMapKeyRef:
                   name: env-config
                   key: DB_PORT
             - name: DB_SSLMODE
-
               valueFrom:
                 configMapKeyRef:
                   name: env-config
                   key: DB_SSLMODE
             - name: DB_USERNAME
-
               valueFrom:
                 secretKeyRef:
                   name: rds-secret
                   key: DB_USERNAME
             - name: DB_PASSWORD
-            
               valueFrom:
                 secretKeyRef:
                   name: rds-secret
                   key: DB_PASSWORD
 
 ---
-
 apiVersion: v1
 kind: Service
 metadata:
-  name: auth-service
-  namespace: dev
+  name: {{ .Values.auth.name }}
+  namespace: {{ .Values.auth.namespace }}
   labels:
     app: auth-app
 spec:
@@ -76,6 +69,5 @@ spec:
     app: auth-app
   ports:
     - protocol: TCP
-      port: 3002
-      targetPort: 3002
-  
+      port: {{ .Values.auth.containerPort }}
+      targetPort: {{ .Values.auth.containerPort }}

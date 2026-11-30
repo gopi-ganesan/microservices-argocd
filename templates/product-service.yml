@@ -1,8 +1,9 @@
-apiVersion: {{ .Values.product-service.apiVersion }}
+
+apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: {{ .Values.product.name }}
-  namespace: dev
+  namespace: {{ .Values.product.namespace }}
   labels:
     app: product-app
 spec:
@@ -16,55 +17,50 @@ spec:
         app: product-app
     spec:
       containers:
-      - name: {{ .Values.product.name }}
-        image:  "{{ .Values.product.image }}:{{ .Values.product.tag }}"   #this also testing purpose, in production we can delete this line and use the latest image from the registry
-        imagePullPolicy: {{ .Values.product.imagePullPolicy }} #this for testing purpose, in production we can delete this line and use the latest image from the registry
-        ports:
-        - containerPort: {{ .Values.product.containerPort }}
-        env:
-        - name: APP_ENV
-          value: "development"
-        - name:  PORT
-          value: "{{ .Values.product.containerPort }}"
-        - name: DB_NAME
-          value: "products_db"
+        - name: {{ .Values.product.name }}
+          image: "{{ .Values.product.image }}:{{ .Values.product.tag }}"
+          imagePullPolicy: {{ .Values.product.imagePullPolicy }}
+          ports:
+            - containerPort: {{ .Values.product.containerPort }}
+          env:
+            - name: APP_ENV
+              value: "development"
+            - name: PORT
+              value: {{ .Values.product.containerPort | quote }}
+            - name: DB_NAME
+              value: "products_db"
+            - name: DB_HOST
+              valueFrom:
+                configMapKeyRef:
+                  name: env-config
+                  key: DB_HOST
+            - name: DB_PORT
+              valueFrom:
+                configMapKeyRef:
+                  name: env-config
+                  key: DB_PORT
+            - name: DB_SSLMODE
+              valueFrom:
+                configMapKeyRef:
+                  name: env-config
+                  key: DB_SSLMODE
+            - name: DB_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: rds-secret
+                  key: DB_USERNAME
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: rds-secret
+                  key: DB_PASSWORD
 
-        - name: DB_HOST
-          valueFrom:
-            configMapKeyRef:
-              name: env-config
-              key: DB_HOST
-
-        - name: DB_PORT
-          valueFrom:
-            configMapKeyRef:
-              name: env-config
-              key: DB_PORT
-
-        - name: DB_SSLMODE
-          valueFrom:
-            configMapKeyRef:
-              name: env-config
-              key: DB_SSLMODE
-
-        - name: DB_USERNAME
-          valueFrom:
-            secretKeyRef:
-              name: rds-secret
-              key: DB_USERNAME
-
-        - name: DB_PASSWORD
-          valueFrom:
-            secretKeyRef:
-              name: rds-secret
-              key: DB_PASSWORD
 ---
-
 apiVersion: v1
 kind: Service
 metadata:
-  name: product-service
-  namespace: dev
+  name: {{ .Values.product.name }}
+  namespace: {{ .Values.product.namespace }}
   labels:
     app: product-app
 spec:
@@ -73,5 +69,5 @@ spec:
     app: product-app
   ports:
     - protocol: TCP
-      port: 3003
-      targetPort: 3003
+      port: {{ .Values.product.containerPort }}
+      targetPort: {{ .Values.product.containerPort }}

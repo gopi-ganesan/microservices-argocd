@@ -25,14 +25,14 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: frontend
-  namespace: dev
+  name: {{ .Values.frontend.name }}
+  namespace: {{ .Values.frontend.namespace }}
 spec:
   selector:
-    app: frontend
+    app: {{ .Values.frontend.name }}
   ports:
     - protocol: TCP
-      port: 3000
-      targetPort: 3000
+      port: {{ .Values.frontend.servicePort }}
+      targetPort: {{ .Values.frontend.containerPort }}
   type: ClusterIP
 

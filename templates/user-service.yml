@@ -1,5 +1,5 @@
 
-apiVersion: {{ index .Values "user-service" "apiVersion" }}
+apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: {{ index .Values "user-service" "name" }}
@@ -18,22 +18,19 @@ spec:
     spec:
       containers:
         - name: {{ index .Values "user-service" "name" }}
-          # Local Kind testing image
-          image: "{{ index .Values "user-service" "image" }}:{{ index .Values "user-service" "tag" }}"  #this also testing purpose, in production we can delete this line and use the latest image from the registry
-          imagePullPolicy: {{ index .Values "user-service" "imagePullPolicy" }} #this for testing purpose,
+          image: "{{ index .Values "user-service" "image" }}:{{ index .Values "user-service" "tag" }}"
+          imagePullPolicy: {{ index .Values "user-service" "imagePullPolicy" }}
           ports:
             - containerPort: {{ index .Values "user-service" "containerPort" }}
           env:
             - name: APP_ENV
               value: "development"
             - name: PORT
-              value: "{{ index .Values "user-service" "containerPort" }}"
-
+              value: {{ index .Values "user-service" "containerPort" | quote }}
             - name: AUTH_URL
               value: "http://auth-service:3002"
             - name: PRODUCTS_URL
               value: "http://product-service:3003"
-
             - name: DB_HOST
               valueFrom:
                 configMapKeyRef:
@@ -49,7 +46,6 @@ spec:
                 configMapKeyRef:
                   name: env-config
                   key: DB_SSLMODE
-
             - name: DB_USERNAME
               valueFrom:
                 secretKeyRef:
@@ -62,12 +58,11 @@ spec:
                   key: DB_PASSWORD
 
 ---
-
 apiVersion: v1
 kind: Service
 metadata:
   name: user-service
-  namespace: dev
+  namespace: {{ index .Values "user-service" "namespace" }}
   labels:
     app: user-app
 spec:
@@ -76,5 +71,5 @@ spec:
     app: user-app
   ports:
     - protocol: TCP
-      port: 3006
-      targetPort: 3006
+      port: {{ index .Values "user-service" "containerPort" }}
+      targetPort: {{ index .Values "user-service" "containerPort" }}

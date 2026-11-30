@@ -1,5 +1,5 @@
 
-apiVersion: {{ .Values.gateway.apiVersion }}
+apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: {{ .Values.gateway.name }}
@@ -26,7 +26,7 @@ spec:
             - name: APP_ENV
               value: "development"
             - name: PORT
-              value: "{{ .Values.gateway.containerPort }}"
+              value: {{ .Values.gateway.containerPort | quote }}
             - name: AUTH_URL
               value: "http://auth-service:3002"
             - name: ORDER_SERVICE_URL
@@ -34,16 +34,14 @@ spec:
             - name: PRODUCTS_URL
               value: "http://product-service:3003"
             - name: USER_SERVICE_URL
-              value: "http://user-service:3005"
-
+              value: "http://user-service:3006"
 
 ---
-
 apiVersion: v1
 kind: Service
 metadata:
-  name: gateway-service
-  namespace: dev
+  name: {{ .Values.gateway.name }}
+  namespace: {{ .Values.gateway.namespace }}
   labels:
     app: gateway-app
 spec:
@@ -52,6 +50,5 @@ spec:
     app: gateway-app
   ports:
     - protocol: TCP
-      port: 3001
-      targetPort: 3001
-  
+      port: {{ .Values.gateway.servicePort | default .Values.gateway.containerPort }}
+      targetPort: {{ .Values.gateway.containerPort }}

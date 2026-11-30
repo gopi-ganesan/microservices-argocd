@@ -20,6 +20,7 @@ gateway:
   containerPort: 3001
   imagePullPolicy: IfNotPresent
   replicas: 1
+  servicePort: 3001
 
 order:
   apiVersion: apps/v1
