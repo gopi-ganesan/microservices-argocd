@@ -77,7 +77,6 @@ env-config:
   DB_PORT: "5432"
   DB_SSLMODE: "require"
 
-
 db:
   host: "dbadmin.c2rmcow8w0ab.us-east-1.rds.amazonaws.com"
   port: "5432"
