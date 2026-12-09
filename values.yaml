@@ -64,7 +64,7 @@ user-service:
 
 frontend:
   apiVersion: apps/v1
-  name: frontend-service
+  name: frontend
   namespace: dev
   image: 940521993730.dkr.ecr.us-east-1.amazonaws.com/frontend
   tag: b2a40c96
