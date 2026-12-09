@@ -29,7 +29,7 @@ metadata:
   namespace: {{ .Values.frontend.namespace }}
 spec:
   selector:
-    app: {{ .Values.frontend.name }}
+    app: frontend
   ports:
     - protocol: TCP
       port: {{ .Values.frontend.servicePort }}
