@@ -1,8 +1,9 @@
-apiVersion: {{ .Values.frontend.apiVersion }}
+
+apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: {{ .Values.frontend.name }}
-  namespace: {{ .Values.frontend.namespace }}
+  namespace: {{ .Release.Namespace }}
 spec:
   replicas: {{ .Values.frontend.replicas }}
   selector:
@@ -16,17 +17,19 @@ spec:
       containers:
         - name: {{ .Values.frontend.name }}
           image: "{{ .Values.frontend.image }}:{{ .Values.frontend.tag }}"
+          imagePullPolicy: {{ .Values.frontend.imagePullPolicy }}
           ports:
             - containerPort: {{ .Values.frontend.containerPort }}
           env:
             - name: REACT_APP_API_URL
               value: "http://gateway:3001/api"
+
 ---
 apiVersion: v1
 kind: Service
 metadata:
   name: {{ .Values.frontend.name }}
-  namespace: {{ .Values.frontend.namespace }}
+  namespace: {{ .Release.Namespace }}
 spec:
   selector:
     app: frontend
@@ -34,5 +37,4 @@ spec:
     - protocol: TCP
       port: {{ .Values.frontend.servicePort }}
       targetPort: {{ .Values.frontend.containerPort }}
-  type: loadBalancer
-
+  type: LoadBalancer

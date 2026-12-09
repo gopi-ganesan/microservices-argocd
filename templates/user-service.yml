@@ -3,7 +3,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: {{ index .Values "user-service" "name" }}
-  namespace: {{ index .Values "user-service" "namespace" }}
+  namespace: {{ .Release.Namespace }}
   labels:
     app: user-app
 spec:
@@ -27,6 +27,8 @@ spec:
               value: "development"
             - name: PORT
               value: {{ index .Values "user-service" "containerPort" | quote }}
+            - name: DB_NAME
+              value: "users_db"
             - name: AUTH_URL
               value: "http://auth-service:3002"
             - name: PRODUCTS_URL
@@ -34,37 +36,35 @@ spec:
             - name: DB_HOST
               valueFrom:
                 configMapKeyRef:
-                  name: env-config
-                  key: DB_HOST
+                  name: {{ .Values.envConfig.name }}
+                  key: {{ .Values.envConfig.dbHostKey }}
             - name: DB_PORT
               valueFrom:
                 configMapKeyRef:
-                  name: env-config
-                  key: DB_PORT
+                  name: {{ .Values.envConfig.name }}
+                  key: {{ .Values.envConfig.dbPortKey }}
             - name: DB_SSLMODE
               valueFrom:
                 configMapKeyRef:
-                  name: env-config
-                  key: DB_SSLMODE
+                  name: {{ .Values.envConfig.name }}
+                  key: {{ .Values.envConfig.dbSslModeKey }}
             - name: DB_USERNAME
               valueFrom:
                 secretKeyRef:
-                  name: rds-secret
+                  name: {{ .Values.secrets.name }}
                   key: DB_USERNAME
             - name: DB_PASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: rds-secret
+                  name: {{ .Values.secrets.name }}
                   key: DB_PASSWORD
 
 ---
 apiVersion: v1
 kind: Service
 metadata:
-  name: user-service
-  namespace: {{ index .Values "user-service" "namespace" }}
-  labels:
-    app: user-app
+  name: {{ index .Values "user-service" "name" }}
+  namespace: {{ .Release.Namespace }}
 spec:
   type: ClusterIP
   selector:
