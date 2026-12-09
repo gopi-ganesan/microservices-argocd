@@ -6,7 +6,7 @@ auth:
   name: auth-service
   namespace: dev
   image: 940521993730.dkr.ecr.us-east-1.amazonaws.com/auth
-  tag: v1
+  tag: b2a40c96
   containerPort: 3002
   imagePullPolicy: IfNotPresent
   replicas: 1
@@ -16,7 +16,7 @@ gateway:
   name: gateway-service
   namespace: dev
   image: 940521993730.dkr.ecr.us-east-1.amazonaws.com/gateway
-  tag: v1
+  tag: b2a40c96
   containerPort: 3001
   imagePullPolicy: IfNotPresent
   replicas: 1
@@ -27,7 +27,7 @@ order:
   name: order-service
   namespace: dev
   image: 940521993730.dkr.ecr.us-east-1.amazonaws.com/order
-  tag: v1
+  tag: b2a40c96
   containerPort: 3005
   imagePullPolicy: IfNotPresent
   replicas: 1
@@ -37,7 +37,7 @@ order-service:
   name: order-sv-service
   namespace: dev
   image: 940521993730.dkr.ecr.us-east-1.amazonaws.com/order-service
-  tag: v1
+  tag: b2a40c96
   containerPort: 3004
   imagePullPolicy: IfNotPresent
   replicas: 1
@@ -47,7 +47,7 @@ product:
   name: product-service
   namespace: dev
   image: 940521993730.dkr.ecr.us-east-1.amazonaws.com/product
-  tag: v1
+  tag:  b2a40c96
   containerPort: 3003
   imagePullPolicy: IfNotPresent
   replicas: 1
@@ -57,7 +57,7 @@ user-service:
   name: user-sv-service
   namespace: dev
   image: 940521993730.dkr.ecr.us-east-1.amazonaws.com/user-service
-  tag: v1
+  tag: b2a40c96
   containerPort: 3004
   imagePullPolicy: IfNotPresent
   replicas: 1
@@ -67,13 +67,13 @@ frontend:
   name: frontend-service
   namespace: dev
   image: 940521993730.dkr.ecr.us-east-1.amazonaws.com/frontend
-  tag: v1
+  tag: b2a40c96
   containerPort: 3000
   imagePullPolicy: IfNotPresent
   replicas: 1
 
 env-config:
-  DB_HOST: "your-rds-instance.xxxxxxxxxxxx.us-east-1.rds.amazonaws.com"
+  DB_HOST: "dbadmin.c2rmcow8w0ab.us-east-1.rds.amazonaws.com"
   DB_PORT: "5432"
   DB_SSLMODE: "require"
 
